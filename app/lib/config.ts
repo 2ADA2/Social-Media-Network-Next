@@ -7,3 +7,6 @@ const ENV_API_URL = isServer
 export const API_URL = ENV_API_URL.endsWith("/api")
   ? ENV_API_URL
   : ENV_API_URL + "/api";
+
+export const SERVICE_URL =
+  process.env.NEXT_PUBLIC_SERVICE_URL || "http://localhost:4200/api";
