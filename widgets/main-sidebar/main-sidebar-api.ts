@@ -1,5 +1,5 @@
 import z from "zod";
-import { API_URL } from "@/app/lib/config";
+import { API_URL, SERVICE_URL } from "@/app/lib/config";
 import {
   CommunityResponse,
   SuggestedPeopleResponse,
@@ -25,7 +25,7 @@ const request = async (path: string, token: string): Promise<unknown> => {
   let res: Response;
 
   try {
-    res = await fetch(`${API_URL}${path}`, {
+    res = await fetch(path, {
       headers: { Authorization: `Bearer ${token}` },
       next: { revalidate: 60 },
     });
@@ -34,7 +34,7 @@ const request = async (path: string, token: string): Promise<unknown> => {
       `request error : ${e instanceof Error ? e.message : "unknown"}`,
     );
   }
-
+  console.log(res);
   if (!res.ok) {
     throw new Error(`request error : ${res.status} ${res.statusText}`);
   }
@@ -45,7 +45,7 @@ const request = async (path: string, token: string): Promise<unknown> => {
 export const fetchSuggestedPeople = async (
   token: string,
 ): Promise<SuggestedPeopleResponse[]> => {
-  const data = await request("/getSuggested", token);
+  const data = await request(`${API_URL}/getSuggested`, token);
 
   try {
     return z.array(suggestedPeopleResponseSchema).parse(data);
@@ -59,7 +59,7 @@ export const fetchSuggestedPeople = async (
 export const fetchCommunities = async (
   token: string,
 ): Promise<CommunityResponse[]> => {
-  const data = await request("/groups", token);
+  const data = await request(`${SERVICE_URL}/groups`, token);
 
   try {
     return z.array(communityResponseSchema).parse(data);
